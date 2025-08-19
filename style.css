@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  min-width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #ffa545, #45c5d8);
+  background-size: 300% 300%;
+  animation: gradientBG 10s ease infinite;
+  color: #ffffff;
+  perspective: 1200px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1rem;
+  padding: 28px 32px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 10px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  transform: rotateX(2deg) rotateY(2deg);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.container:hover {
+  transform: rotateX(0) rotateY(0) scale(1.02);
+  box-shadow: 12px 12px 25px rgba(0, 0, 0, 0.4);
+}
+.container h1 {
+  font-size: 1.6rem;
+  margin-block: 8px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.passBox {
+  padding: 12px;
+  width: 300px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  margin-block: 10px;
+  background-color: #ffffff;
+  font-size: 20px;
+  text-overflow: ellipsis;
+  transition: box-shadow 0.3s ease;
+}
+.passBox:focus {
+  box-shadow: 0 0 12px #00e1ff;
+}
+
+.inputBox {
+  position: relative;
+}
+.inputBox span {
+  position: absolute;
+  margin-top: 18px;
+  right: 12px;
+  color: #000;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.inputBox span:hover {
+  transform: scale(1.2) rotate(8deg);
+  color: #0066ff;
+}
+
+.row {
+  display: flex;
+  margin-block: 10px;
+  align-items: center;
+}
+.row p,
+.row label {
+  flex-basis: 100%;
+  font-size: 18px;
+}
+.row input[type="checkbox"] {
+  height: 20px;
+  width: 20px;
+  accent-color: #0066ff;
+}
+
+.genBtn {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #2c619e, #0066ff);
+  color: #ffffff;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-block: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+}
+.genBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #0066ff, #2c619e);
+}
+.genBtn:active {
+  transform: scale(0.97);
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
